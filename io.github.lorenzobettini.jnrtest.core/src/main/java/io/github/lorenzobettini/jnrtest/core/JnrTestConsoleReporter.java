@@ -16,7 +16,7 @@ public class JnrTestConsoleReporter implements JnrTestReporterInterface {
 
 	private final PrintStream printStream;
 	private boolean onlySummaries = false;
-	private JnrTestStatistics testStatistics = new JnrTestStatistics();
+	private final JnrTestStatistics testStatistics = new JnrTestStatistics();
 
 	/**
 	 * Creates a new console reporter with the default output stream (System.out).

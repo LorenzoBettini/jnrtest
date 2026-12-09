@@ -114,7 +114,7 @@ public class JnrTestFilterTestJnrTest extends JnrTest { // NOSONAR
 
 			// Apply negation to the specification filter
 			Predicate<JnrTestRunnableSpecification> importantFilter = spec -> spec.description()
-					.matches(".*important.*");
+					.contains("important");
 			Predicate<JnrTestRunnableSpecification> notImportantFilter = importantFilter.negate();
 
 			runner.specificationFilter(notImportantFilter);
@@ -148,7 +148,7 @@ public class JnrTestFilterTestJnrTest extends JnrTest { // NOSONAR
 
 			// Apply AND logic to multiple class filters
 			Predicate<JnrTest> firstFilter = testClass -> testClass.getDescription().matches("First.*");
-			Predicate<JnrTest> importantFilter = testClass -> testClass.getDescription().matches(".*Important.*");
+			Predicate<JnrTest> importantFilter = testClass -> testClass.getDescription().contains("Important");
 
 			// Combine filters with AND logic
 			Predicate<JnrTest> combinedFilter = firstFilter.and(importantFilter);
@@ -176,8 +176,8 @@ public class JnrTestFilterTestJnrTest extends JnrTest { // NOSONAR
 
 			// Apply OR logic to multiple specification filters
 			Predicate<JnrTestRunnableSpecification> importantFilter = spec -> spec.description()
-					.matches(".*important.*");
-			Predicate<JnrTestRunnableSpecification> criticalFilter = spec -> spec.description().matches(".*critical.*");
+					.contains("important");
+			Predicate<JnrTestRunnableSpecification> criticalFilter = spec -> spec.description().contains("critical");
 
 			// Combine filters with OR logic
 			Predicate<JnrTestRunnableSpecification> combinedFilter = importantFilter.or(criticalFilter);

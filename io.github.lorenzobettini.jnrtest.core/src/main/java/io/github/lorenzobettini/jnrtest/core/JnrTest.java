@@ -13,7 +13,7 @@ import java.util.function.Supplier;
  */
 public abstract class JnrTest {
 
-	private String description;
+	private final String description;
 
 	private JnrTestStore store = null;
 

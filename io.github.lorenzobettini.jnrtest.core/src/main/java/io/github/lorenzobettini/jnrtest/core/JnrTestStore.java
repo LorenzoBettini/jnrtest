@@ -11,12 +11,12 @@ import java.util.List;
  */
 public class JnrTestStore {
 
-	private List<JnrTestRunnableSpecification> runnableSpecifications = new ArrayList<>();
+	private final List<JnrTestRunnableSpecification> runnableSpecifications = new ArrayList<>();
 
-	private List<JnrTestRunnableSpecification> beforeAllRunnables = new ArrayList<>();
-	private List<JnrTestRunnableSpecification> beforeEachRunnables = new ArrayList<>();
-	private List<JnrTestRunnableSpecification> afterAllRunnables = new ArrayList<>();
-	private List<JnrTestRunnableSpecification> afterEachRunnables = new ArrayList<>();
+	private final List<JnrTestRunnableSpecification> beforeAllRunnables = new ArrayList<>();
+	private final List<JnrTestRunnableSpecification> beforeEachRunnables = new ArrayList<>();
+	private final List<JnrTestRunnableSpecification> afterAllRunnables = new ArrayList<>();
+	private final List<JnrTestRunnableSpecification> afterEachRunnables = new ArrayList<>();
 
 	/**
 	 * Creates a new empty test store.

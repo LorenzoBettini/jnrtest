@@ -12,7 +12,7 @@ import java.util.Map;
  */
 public class JnrTestRecorder extends JnrTestListenerAdapter implements JnrTestRecorderInterface {
 
-	private Map<String, List<JnrTestResult>> results = new LinkedHashMap<>();
+	private final Map<String, List<JnrTestResult>> results = new LinkedHashMap<>();
 
 	private String currentKey;
 

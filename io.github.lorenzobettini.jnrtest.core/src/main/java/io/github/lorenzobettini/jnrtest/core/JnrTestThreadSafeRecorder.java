@@ -16,15 +16,15 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public class JnrTestThreadSafeRecorder extends JnrTestListenerAdapter implements JnrTestRecorderInterface {
 
-	private Map<String, List<JnrTestResult>> results = new ConcurrentHashMap<>();
+	private final Map<String, List<JnrTestResult>> results = new ConcurrentHashMap<>();
 
-	private ThreadLocal<String> currentKey = new ThreadLocal<>();
-	private ThreadLocal<Long> startTime = new ThreadLocal<>();
+	private final ThreadLocal<String> currentKey = new ThreadLocal<>();
+	private final ThreadLocal<Long> startTime = new ThreadLocal<>();
 
 	private boolean success = true;
 
 	private boolean withElapsedTime = false;
-	private AtomicLong totalTime = new AtomicLong(0);
+	private final AtomicLong totalTime = new AtomicLong(0);
 
 	@Override
 	public JnrTestThreadSafeRecorder withElapsedTime(boolean withElapsedTime) {
