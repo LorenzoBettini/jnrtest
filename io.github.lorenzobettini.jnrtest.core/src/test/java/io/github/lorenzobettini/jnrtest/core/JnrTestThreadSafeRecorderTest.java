@@ -120,9 +120,9 @@ class JnrTestThreadSafeRecorderTest {
 
 					// Notify multiple results
 					for (int j = 0; j < 3; j++) {
-						JnrTestResult result = (threadIndex + j) % 2 == 0
-								? new JnrTestResult(testName + "-Result" + j, JnrTestResultStatus.SUCCESS, null)
-								: new JnrTestResult(testName + "-Result" + j, JnrTestResultStatus.FAILED, null);
+						JnrTestResult result = new JnrTestResult(testName + "-Result" + j,
+								(threadIndex + j) % 2 == 0 ? JnrTestResultStatus.SUCCESS : JnrTestResultStatus.FAILED,
+								null);
 						recorder.notify(result);
 					}
 
